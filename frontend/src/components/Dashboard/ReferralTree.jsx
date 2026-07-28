@@ -28,7 +28,7 @@ const TreeNode = ({ node }) => {
           </span>
         </div>
       </div>
-
+      
       {hasChildren && isOpen && (
         <div className="mt-1">
           {node.children.map((child) => (

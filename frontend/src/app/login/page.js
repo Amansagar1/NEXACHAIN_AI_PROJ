@@ -13,7 +13,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [formLoading, setFormLoading] = useState(false);
-
+  
   const { user, login, loading: authLoading } = useAuth();
   const router = useRouter();
 
@@ -26,7 +26,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-
+    
     if (!email || !password) {
       return setError('Please fill in all fields');
     }
@@ -104,9 +104,9 @@ export default function Login() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-100 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          <button 
+            type="submit" 
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-100 bg-indigo-600 hover:bg-indigo-500 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed transition-colors cursor-pointer" 
             disabled={formLoading}
           >
             {formLoading ? (

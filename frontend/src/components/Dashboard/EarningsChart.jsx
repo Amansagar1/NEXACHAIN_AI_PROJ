@@ -6,7 +6,7 @@ import { LuTrendingUp } from 'react-icons/lu';
 const EarningsChart = ({ roiHistory = [], referralIncome = [] }) => {
   // -------------------- Combine and sort all earnings by date --------------------
   const earningsByDate = {};
-
+  
   // -------------------- Process ROI History --------------------
   roiHistory.forEach(item => {
     const dateStr = item.dateString || new Date(item.date).toISOString().split('T')[0];
@@ -43,7 +43,7 @@ const EarningsChart = ({ roiHistory = [], referralIncome = [] }) => {
 
   // -------------------- Generate points --------------------
   const points = displayValues.map((val, idx) => {
-    const x = displayValues.length > 1
+    const x = displayValues.length > 1 
       ? paddingLeft + (idx * (chartWidth / (displayValues.length - 1)))
       : paddingLeft + chartWidth / 2;
     const y = paddingTop + chartHeight - ((val - minValue) / (maxValue - minValue)) * chartHeight;
@@ -90,20 +90,20 @@ const EarningsChart = ({ roiHistory = [], referralIncome = [] }) => {
           </defs>
 
           {/* -------------------- Grid lines -------------------- */}
-          <line
-            x1={paddingLeft} y1={paddingTop}
-            x2={width - paddingRight} y2={paddingTop}
-            stroke="#27272a" strokeDasharray="3,3"
+          <line 
+            x1={paddingLeft} y1={paddingTop} 
+            x2={width - paddingRight} y2={paddingTop} 
+            stroke="#27272a" strokeDasharray="3,3" 
           />
-          <line
-            x1={paddingLeft} y1={paddingTop + chartHeight / 2}
-            x2={width - paddingRight} y2={paddingTop + chartHeight / 2}
-            stroke="#27272a" strokeDasharray="3,3"
+          <line 
+            x1={paddingLeft} y1={paddingTop + chartHeight / 2} 
+            x2={width - paddingRight} y2={paddingTop + chartHeight / 2} 
+            stroke="#27272a" strokeDasharray="3,3" 
           />
-          <line
-            x1={paddingLeft} y1={paddingTop + chartHeight}
-            x2={width - paddingRight} y2={paddingTop + chartHeight}
-            stroke="#27272a"
+          <line 
+            x1={paddingLeft} y1={paddingTop + chartHeight} 
+            x2={width - paddingRight} y2={paddingTop + chartHeight} 
+            stroke="#27272a" 
           />
 
           {/* -------------------- Render Area & Line -------------------- */}
@@ -117,14 +117,14 @@ const EarningsChart = ({ roiHistory = [], referralIncome = [] }) => {
           {/* -------------------- Data Points -------------------- */}
           {hasData && points.map((p, idx) => (
             <g key={idx}>
-              <circle
-                cx={p.x} cy={p.y} r="3"
-                fill="#09090b" stroke="#6366f1" strokeWidth="1.5"
+              <circle 
+                cx={p.x} cy={p.y} r="3" 
+                fill="#09090b" stroke="#6366f1" strokeWidth="1.5" 
               />
-              <text
-                x={p.x} y={p.y - 8}
-                textAnchor="middle"
-                fontSize="8.5"
+              <text 
+                x={p.x} y={p.y - 8} 
+                textAnchor="middle" 
+                fontSize="8.5" 
                 fill="#fafafa"
                 fontWeight="500"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
@@ -141,10 +141,10 @@ const EarningsChart = ({ roiHistory = [], referralIncome = [] }) => {
               : paddingLeft + chartWidth / 2;
             const label = date.includes('-') ? date.substring(5) : date; // Show MM-DD
             return (
-              <text
-                key={idx} x={x} y={height - 5}
-                textAnchor="middle"
-                fontSize="9"
+              <text 
+                key={idx} x={x} y={height - 5} 
+                textAnchor="middle" 
+                fontSize="9" 
                 fill="#71717a"
                 fontFamily="ui-sans-serif, system-ui, sans-serif"
               >
