@@ -73,10 +73,8 @@ export default function Register() {
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-zinc-950 animate-fade-in">
       <div className="w-full max-w-[420px] bg-zinc-900 border border-zinc-800 rounded-xl p-8 shadow-lg">
-        <div className="text-center mb-6">
-          <h1 className="flex justify-center items-center gap-2 font-bold text-xl text-zinc-100 tracking-tight mb-3">
-            NEXACHAIN AI
-          </h1>
+        <div className="text-center mb-6 flex flex-col items-center">
+          <img src="/logo.png" alt="Nexa Chain Logo" className="h-12 w-auto object-contain mb-3" />
           <h2 className="text-lg font-bold text-zinc-100 tracking-tight mb-1">Create Account</h2>
           <p className="text-zinc-400 text-xs">Join the investment network and start earning daily ROI</p>
         </div>
