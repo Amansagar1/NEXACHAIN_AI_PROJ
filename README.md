@@ -1,58 +1,90 @@
-# Nexachain AI - Investment & Referral MERN Platform
+# NEXACHAIN AI — MERN Investment & Referral Platform
 
-A high-performance MERN-stack (MongoDB, Express, Next.js, Node.js) investment and referral-based platform featuring real-time automated daily ROI calculations (with idempotency safeguards) and a multi-level referral commission distribution system (3 levels deep).
+A full-stack investment and multi-level referral platform built entirely using the MERN stack. This project was developed as part of the Nexachain AI technical assessment, covering database schema design, secure REST APIs, automated ROI scheduling, referral income logic, and a responsive React dashboard.
 
 ---
 
-## Folder Structure
+## What This Project Does
+
+Users can register on the platform, add funds to their wallet, and activate investment plans that earn them a daily return on investment. When a user refers someone who also invests, the referrer receives a percentage of the investment as commission — and this cascades up to three levels deep, so even the referrer's referrer benefits.
+
+Everything runs automatically. A cron job fires every night at midnight, calculates the day's ROI for every active investment, and credits it directly to each user's wallet. The whole system is designed so that even if the scheduler accidentally runs twice, no one gets paid double.
+
+---
+
+## Tech Stack
+
+**Backend**
+- Node.js with Express.js
+- MongoDB with Mongoose ODM
+- JSON Web Tokens (JWT) for authentication
+- bcryptjs for password hashing
+- node-cron for task scheduling
+- dotenv for environment configuration
+
+**Frontend**
+- Next.js 15 (React App Router)
+- Tailwind CSS v4
+- Axios for API calls
+- React Hot Toast for notifications
+- Lucide React for icons
+- Custom SVG earnings chart (no external chart library needed)
+
+---
+
+## Project Structure
 
 ```
-d:/proj/NEXACHAIN AI Proj/
-├── backend/                  # Node.js + Express.js API server
-│   ├── config/               # Database configurations
-│   ├── controllers/          # Request handler controllers
-│   ├── cron/                 # automated cron job (node-cron)
-│   ├── middleware/           # Auth and error handling middlewares
-│   ├── models/               # Mongoose schema models
-│   ├── routes/               # API route definitions
-│   └── services/             # Core business logic services
+NEXACHAIN AI Proj/
+├── backend/
+│   ├── config/
+│   │   └── db.js                   # MongoDB connection
+│   ├── controllers/
+│   │   ├── authController.js        # Register & login logic
+│   │   ├── dashboardController.js   # Overview stats & deposit
+│   │   ├── investmentController.js  # Create & list investments
+│   │   └── referralController.js    # Direct referrals & tree
+│   ├── cron/
+│   │   └── roiScheduler.js          # Idempotent daily ROI cron job
+│   ├── middleware/
+│   │   ├── authMiddleware.js        # JWT route protection
+│   │   └── errorMiddleware.js       # Global error handler
+│   ├── models/
+│   │   ├── User.js                  # User schema
+│   │   ├── Investment.js            # Investment plan schema
+│   │   ├── ReferralIncome.js        # Level commission records
+│   │   └── RoiHistory.js            # Daily ROI transaction log
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── investmentRoutes.js
+│   │   ├── referralRoutes.js
+│   │   ├── dashboardRoutes.js
+│   │   └── cronRoutes.js            # Manual ROI trigger (dev only)
+│   ├── services/
+│   │   ├── roiService.js            # Daily ROI calculation logic
+│   │   └── referralService.js       # Multi-level commission distribution
+│   ├── .env                         # Environment variables (not committed)
+│   ├── package.json
+│   └── server.js
 │
-└── frontend/                 # React + Next.js App Router Client
+└── frontend/
+    ├── public/
+    │   └── logo.png                 # Transparent Nexa Chain logo
     ├── src/
-    │   ├── components/       # Common visual components (Navbar, ReferralTree, Charts)
-    │   ├── context/          # Global AuthContext & state management
-    │   └── app/              # Next.js pages (Login, Register, Dashboard)
-```
-
----
-
-## Tech Stack & Highlights
-
-- **Backend**: Node.js & Express.js with Mongoose ODM.
-- **Frontend**: Next.js (React 19) App Router, custom dark-themed CSS system, and responsive SVG visual charts.
-- **Security**: JWT-based authentication with router-level and API-level authorization guards.
-- **Scheduler**: Automated cron using `node-cron` with a robust **idempotency guard** to prevent double-crediting.
-- **Referral Hierarchy**: Real-time 3-level-deep upline distribution (Level 1: 5%, Level 2: 3%, Level 3: 1%).
-- **Verification Suite**: Includes an in-memory simulation test script (`verify.js`) to validate logic automatically.
-
----
-
-## Environment Variables
-
-### Backend Configuration (`backend/.env`)
-Create a `.env` file in the `backend/` directory:
-```env
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/nexachain
-JWT_SECRET=your_super_secret_jwt_key
-JWT_EXPIRE=24h
-NODE_ENV=development
-```
-
-### Frontend Configuration (`frontend/.env.local`)
-Create a `.env.local` file in the `frontend/` directory:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
+    │   ├── app/
+    │   │   ├── dashboard/page.js    # Main dashboard UI
+    │   │   ├── login/page.js        # Login page
+    │   │   ├── register/page.js     # Registration page
+    │   │   ├── globals.css
+    │   │   └── layout.js
+    │   ├── components/
+    │   │   ├── Common/Navbar.jsx
+    │   │   ├── Dashboard/EarningsChart.jsx
+    │   │   └── Dashboard/ReferralTree.jsx
+    │   └── context/
+    │       └── AuthContext.js       # Auth state, JWT management
+    ├── .env.local                   # Frontend env vars (not committed)
+    └── package.json
 ```
 
 ---
@@ -60,79 +92,309 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 ## Getting Started
 
 ### Prerequisites
-- Node.js (v18+)
-- MongoDB running locally (port 27017) or MongoDB Atlas connection URI.
 
-### Installation & Run
+Make sure you have these installed on your machine before you begin:
 
-1. **Clone and Navigate**:
-   ```bash
-   cd "d:/proj/NEXACHAIN AI Proj"
-   ```
+- Node.js v18 or higher
+- npm v9 or higher
+- A MongoDB database (local or MongoDB Atlas)
 
-2. **Start Backend Server**:
-   ```bash
-   cd backend
-   npm install
-   # Run in development mode
-   npm run dev
-   ```
+---
 
-3. **Start Frontend Client**:
-   ```bash
-   cd ../frontend
-   npm install
-   # Run in development mode
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser.
+### Step 1 — Clone the Repository
 
-4. **Run Verification Script**:
-   To run backend tests locally (with fallback to an in-memory simulation if MongoDB is not running):
-   ```bash
-   cd backend
-   node verify.js
-   ```
+```bash
+git clone https://github.com/Amansagar1/NEXACHAIN_AI_PROJ.git
+cd "NEXACHAIN_AI_PROJ"
+```
+
+---
+
+### Step 2 — Set Up the Backend
+
+Navigate into the backend folder and install dependencies:
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file in the `backend/` directory with the following variables:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string_here
+JWT_SECRET=your_super_secret_jwt_key_here
+NODE_ENV=development
+```
+
+> **MONGO_URI**: You can get this from MongoDB Atlas or use `mongodb://localhost:27017/nexachain` for a local instance.  
+> **JWT_SECRET**: Use any long, random string. Something like `nexachain_jwt_2025_secret` works fine for development.
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+
+The API will be available at `http://localhost:5000`.
+
+---
+
+### Step 3 — Set Up the Frontend
+
+Open a new terminal window, navigate to the frontend folder, and install dependencies:
+
+```bash
+cd frontend
+npm install
+```
+
+Create a `.env.local` file in the `frontend/` directory:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_SHOW_DEBUG_ACTIONS=true
+```
+
+> Set `NEXT_PUBLIC_SHOW_DEBUG_ACTIONS=true` to show the "Run Cron" button on the dashboard, which lets you manually trigger the ROI distribution for testing. Set it to `false` for a clean production view.
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:3000`.
+
+---
+
+## Environment Variables Reference
+
+### Backend (`backend/.env`)
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `PORT` | No | Port the Express server listens on. Defaults to 5000. |
+| `MONGO_URI` | Yes | Full MongoDB connection string |
+| `JWT_SECRET` | Yes | Secret key used to sign and verify JWT tokens |
+| `NODE_ENV` | No | Set to `production` in deployed environments |
+
+### Frontend (`frontend/.env.local`)
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_API_URL` | Yes | Base URL of the backend API |
+| `NEXT_PUBLIC_SHOW_DEBUG_ACTIONS` | No | Shows manual cron trigger button when `true` |
 
 ---
 
 ## API Documentation
 
-### Authentication APIs
-* **POST `/api/auth/register`**: Registers a new user. Generates a unique referral code.
-  - Body: `{ "fullName": "Aman Sagar", "email": "aman.sagar@example.com", "mobileNumber": "1234567890", "password": "securepassword", "referralCode": "NX1234" (optional) }`
-* **POST `/api/auth/login`**: Authenticates user and returns JWT.
-  - Body: `{ "email": "aman.sagar@example.com", "password": "securepassword" }`
-* **GET `/api/auth/me`**: Returns profile of logged-in user (Private).
+All protected routes require the following header:
 
-### Investment APIs
-* **POST `/api/investments`**: Creates an investment and triggers referral commission (Private).
-  - Body: `{ "amount": 1200, "planName": "Premium" }`
-  - Validations:
-    - **Starter Plan**: Min $100 - Max $999, Daily ROI: 1.0%, Duration: 100 Days.
-    - **Premium Plan**: Min $1000 - Max $4999, Daily ROI: 1.5%, Duration: 120 Days.
-    - **Enterprise Plan**: Min $5000+, Daily ROI: 2.0%, Duration: 150 Days.
-* **GET `/api/investments`**: Retrieves all investments for the logged-in user (Private).
-
-### Dashboard APIs
-* **GET `/api/dashboard/overview`**: Returns card stats (total invested, balance, current ROI rate, total earnings) (Private).
-* **GET `/api/dashboard/history`**: Returns transaction logs (investment logs, ROI logs, referral income logs) (Private).
-* **POST `/api/dashboard/deposit`**: Simulator to deposit fake USD to test investment flow (Private).
-  - Body: `{ "amount": 5000 }`
-
-### Referral Network APIs
-* **GET `/api/referrals/direct`**: Lists direct referrals (Private).
-* **GET `/api/referrals/tree`**: Returns the complete 3-level-deep nested hierarchical tree starting from the user (Private).
-
-### Developer Trigger APIs
-* **POST `/api/cron/trigger-roi`**: Manually fires the daily ROI scheduler (Private).
-  - Body: `{ "date": "2026-07-27" (optional) }`
+```
+Authorization: Bearer <your_jwt_token>
+```
 
 ---
 
-## Assumptions & Design Decisions
+### Authentication
 
-1. **Wallet Integration**: Since an investment requires capital, users starting with $0 must first deposit funds to purchase a plan. We added a "Deposit Simulator" in the dashboard.
-2. **Referral Commission trigger**: Level commissions (5%, 3%, 1%) are calculated based on the investor's principal purchase and are distributed instantly to the upline parents' wallet balances upon investment creation.
-3. **Idempotency Safeguard**: In `RoiHistory`, a unique compound index `{ investment: 1, dateString: 1 }` is defined in MongoDB. If the scheduler is executed multiple times in the same day, duplicate database entries fail, preventing double-crediting.
-4. **Suspended Accounts**: Suspended users are bypassed during both level income distribution and daily ROI processing, protecting the platform integrity.
+#### `POST /api/auth/register`
+Creates a new user account. Optionally accepts a referral code to link the user under a sponsor.
+
+**Request Body:**
+```json
+{
+  "fullName": "Aman Sagar",
+  "email": "aman@example.com",
+  "mobileNumber": "9876543210",
+  "password": "securepassword123",
+  "referralCode": "NX1234"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+  "user": {
+    "_id": "...",
+    "fullName": "Aman Sagar",
+    "email": "aman@example.com",
+    "referralCode": "NXABC12",
+    "walletBalance": 0
+  }
+}
+```
+
+---
+
+#### `POST /api/auth/login`
+Authenticates a user and returns a JWT token.
+
+**Request Body:**
+```json
+{
+  "email": "aman@example.com",
+  "password": "securepassword123"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5...",
+  "user": { ... }
+}
+```
+
+---
+
+### Dashboard
+
+#### `GET /api/dashboard/overview` *(Protected)*
+Returns a summary of the authenticated user's account — wallet balance, total investments, ROI earned, and referral income.
+
+#### `GET /api/dashboard/history` *(Protected)*
+Returns the full transaction history including all investments, ROI payout records, and referral commissions.
+
+#### `POST /api/dashboard/deposit` *(Protected)*
+Adds funds to the user's wallet for testing purposes. Simulates a payment gateway deposit.
+
+**Request Body:**
+```json
+{ "amount": 5000 }
+```
+
+---
+
+### Investments
+
+#### `POST /api/investments` *(Protected)*
+Creates a new investment under the logged-in user's account. Deducts the amount from the wallet and activates the plan.
+
+**Request Body:**
+```json
+{
+  "amount": 1000,
+  "planName": "Premium"
+}
+```
+
+Available plans: `Starter` (1.0% daily), `Premium` (1.5% daily), `Enterprise` (2.0% daily).
+
+#### `GET /api/investments` *(Protected)*
+Returns all investments belonging to the authenticated user.
+
+---
+
+### Referrals
+
+#### `GET /api/referrals/direct` *(Protected)*
+Returns a list of all users who registered using the current user's referral code.
+
+#### `GET /api/referrals/tree` *(Protected)*
+Returns the complete referral hierarchy as a nested tree structure, up to 3 levels deep.
+
+---
+
+### Cron (Developer Only)
+
+#### `POST /api/cron/trigger-roi` *(Protected)*
+Manually triggers the ROI distribution cycle. Useful during development to test ROI calculations without waiting until midnight. The process is idempotent — safe to call multiple times per day without double crediting.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "processed": 4,
+    "alreadyPaid": 1,
+    "totalDistributed": 415.50
+  }
+}
+```
+
+---
+
+## Business Logic — How It Works
+
+### Daily ROI Distribution
+
+The ROI scheduler runs every day at `00:00 AM` using `node-cron`. For each active investment that hasn't already received ROI today, it:
+
+1. Calculates the daily return (`amount × dailyRoiPercentage / 100`)
+2. Creates a ROI history record with today's date
+3. Adds the amount to the user's wallet balance
+
+To prevent duplicate crediting, the system checks whether a `RoiHistory` record already exists for that investment on the current calendar date before processing. If it does, it skips that investment entirely.
+
+Plans automatically expire after their duration ends and get marked as `Completed`.
+
+---
+
+### Referral / Level Income
+
+When a user makes an investment, the system walks up the referral tree (up to 3 levels) and distributes a percentage of the investment amount to each sponsor:
+
+| Level | Commission Rate |
+|-------|----------------|
+| Level 1 (Direct Referrer) | 5% |
+| Level 2 (Referrer's Referrer) | 3% |
+| Level 3 (One More Level Up) | 2% |
+
+Each distribution is recorded in the `ReferralIncome` collection and credited to that user's wallet balance.
+
+---
+
+## Assumptions Made During Development
+
+1. **No real payment gateway** — The deposit API simulates fund loading directly into the wallet. In a production environment, this would be replaced with a payment provider integration (Razorpay, Stripe, etc.).
+
+2. **Investment duration** — Plans are set to a fixed 30-day duration by default. The start and end dates are calculated at the time of investment creation.
+
+3. **Referral code format** — Referral codes are auto-generated at registration as a 6-character alphanumeric string prefixed with `NX` (e.g., `NXABC12`).
+
+4. **JWT expiry** — Tokens are set to expire after 7 days. Users are redirected to the login page automatically when the token becomes invalid.
+
+5. **Referral depth** — The platform supports referral commission distribution up to 3 levels. Beyond level 3, no commission is distributed.
+
+6. **Cron job requires persistent server** — Since the ROI scheduler runs inside the Node.js process using `node-cron`, it requires a long-running server environment. Serverless platforms like Vercel Functions are not suitable for the backend. Use Render, Railway, or a VPS for deployment.
+
+7. **Single currency** — All monetary values are handled in Indian Rupees (₹ INR).
+
+---
+
+## Security Practices
+
+- Passwords are hashed using **bcryptjs** with a salt factor of 10 before being stored in the database
+- All sensitive routes are protected by JWT middleware that verifies token integrity on every request
+- Environment variables (database URI, JWT secret) are never committed to the repository
+- CORS is configured to restrict cross-origin requests in production
+- Input validation is performed in controllers before any database operations
+
+---
+
+## Postman Collection
+
+A ready-to-use Postman collection is included in the repository root:
+
+📄 `nexachain_api_collection.json`
+
+Import this file into Postman to get pre-configured requests for every API endpoint, including example request bodies and proper authorization headers.
+
+---
+
+## Author
+
+**K. Aman Sagar**  
+MERN Stack Developer  
+GitHub: [github.com/Amansagar1](https://github.com/Amansagar1)
+
+---
+
+*Built with care for the Nexachain AI Technical Assessment.*
