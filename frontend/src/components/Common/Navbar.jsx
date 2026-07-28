@@ -13,7 +13,7 @@ const Navbar = () => {
   return (
     <header className="flex justify-between items-center px-6 py-4 bg-zinc-950 border-b border-zinc-800 sticky top-0 z-50">
       <a href="/dashboard" className="flex items-center gap-2 hover:opacity-90 no-underline">
-        <img src="/logo.png" alt="Nexa Chain Logo" className="h-10 w-auto object-contain" />
+        <img src="/logo.png" alt="Nexa Chain Logo" className="h-15 w-auto object-contain" />
       </a>
       <div className="flex items-center gap-5">
         <div className="flex items-center gap-1.5 text-xs text-zinc-400">
@@ -24,8 +24,8 @@ const Navbar = () => {
           <LuUser size={14} className="text-zinc-500" />
           <span className="font-semibold text-zinc-200">{user.fullName}</span>
         </div>
-        <button 
-          onClick={() => { logout(); toast.success('Logged out successfully'); }} 
+        <button
+          onClick={() => { logout(); toast.success('Logged out successfully'); }}
           className="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 text-[0.8rem] font-medium rounded-lg text-zinc-300 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700 transition-colors cursor-pointer w-auto"
           title="Logout"
         >

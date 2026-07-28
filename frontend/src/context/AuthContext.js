@@ -111,7 +111,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token');
     delete axios.defaults.headers.common['Authorization'];
     setUser(null);
-    router.replace('/login');
+    window.location.href = '/login';
   };
 
   return (
