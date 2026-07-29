@@ -4,7 +4,7 @@ A full-stack investment and multi-level referral platform built entirely using t
 
 ### 🌐 Live Deployment Links
 - **Frontend (Vercel):** [https://nexachain-ai-proj.vercel.app](https://nexachain-ai-proj.vercel.app)
-- **Backend API (Render/Railway):** [https://nexachain-ai-proj-osab.vercel.app](https://nexachain-ai-proj-osab.vercel.app)
+- **Backend API:** [https://nexachain-ai-proj-osab.vercel.app](https://nexachain-ai-proj-osab.vercel.app)
 
 ---
 

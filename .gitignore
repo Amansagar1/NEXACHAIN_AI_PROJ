@@ -15,7 +15,6 @@ build/
 
 # IDE files
 .idea/
-.vscode/
 *.suo
 *.ntvs*
 *.njsproj
@@ -23,8 +22,6 @@ build/
 *.sw?
 
 # Local environment files
-.env
-.env.local
 .env.development.local
 .env.test.local
 .env.production.local
@@ -40,3 +37,4 @@ yarn-debug.log*
 yarn-error.log*
 logs/
 *.log
+config.bat
