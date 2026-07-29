@@ -2,6 +2,10 @@
 
 A full-stack investment and multi-level referral platform built entirely using the MERN stack. This project was developed as part of the Nexachain AI technical assessment, covering database schema design, secure REST APIs, automated ROI scheduling, referral income logic, and a responsive React dashboard.
 
+### 🌐 Live Deployment Links
+- **Frontend (Vercel):** [https://nexachain-ai-proj.vercel.app](https://nexachain-ai-proj.vercel.app)
+- **Backend API (Render/Railway):** [https://nexachain-ai-proj-osab.vercel.app](https://nexachain-ai-proj-osab.vercel.app)
+
 ---
 
 ## What This Project Does
