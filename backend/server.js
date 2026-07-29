@@ -14,7 +14,15 @@ connectDB();
 const app = express();
 
 // -------------------- Middleware --------------------
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:3000',
+    'https://nexachain-ai-proj.vercel.app',
+    'https://nexachain-ai-proj-fta84h1qj-sagarssharma.vercel.app',
+    'https://nexachain-ai-proj-osab.vercel.app'
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 // -------------------- Base Route --------------------
